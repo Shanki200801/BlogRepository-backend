@@ -7,7 +7,7 @@ const Blog = require("../models/Blog");
 // GET /blog/:title
 router.get("/blog/:title", async (req, res) => {
   try {
-    const title = req.params.title;
+    const title = String(req.params.title);
     const blog = await Blog.findOne({ title: title });
     if (!blog) {
       return res.status(404).json({ error: "Blog post not found" });

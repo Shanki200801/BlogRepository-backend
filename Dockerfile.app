@@ -1,9 +1,9 @@
-FROM node:15
+FROM node:24-alpine
+ENV NODE_ENV=production PORT=3000
 WORKDIR /usr/src/app
 COPY package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 COPY . .
-ENV PORT=3000
-ENV DB_URL=mongodb://db:27017/mydb
-ENV JWT_SECRET=${JWT_SECRET}
-CMD [ "node", "app.js" ]
+USER node
+EXPOSE 3000
+CMD ["node", "app.js"]
